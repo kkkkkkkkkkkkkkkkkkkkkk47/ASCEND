@@ -1,0 +1,683 @@
+// ASCEND - Mock Data
+// Realistic sample data for development
+
+import type {
+  User,
+  Archetype,
+  Trait,
+  AscensionPath,
+  Discipline,
+  DisciplineLog,
+  Battle,
+  ReflectionEntry,
+  ReflectionPrompt,
+  Challenge,
+  DailyReview,
+  AnalyticsSummary,
+  DayData,
+  WeekData,
+} from '@/types';
+
+// Archetypes
+export const archetypes: Archetype[] = [
+  {
+    id: 'builder',
+    name: 'The Disciplined Builder',
+    description: 'You construct your life through relentless daily effort. Every action is a brick in the monument of your becoming.',
+    motto: 'I build what others cannot imagine.',
+    primaryTraits: ['discipline', 'focus', 'perseverance'],
+    icon: 'hammer',
+  },
+  {
+    id: 'scholar',
+    name: 'The Relentless Scholar',
+    description: 'Knowledge is your weapon. You seek truth through study, contemplation, and the systematic pursuit of understanding.',
+    motto: 'Through knowledge, I transcend.',
+    primaryTraits: ['intellect', 'curiosity', 'wisdom'],
+    icon: 'book-open',
+  },
+  {
+    id: 'iron-mind',
+    name: 'The Iron Mind',
+    description: 'Your strength is internal. You master your thoughts, emotions, and reactions. No external force disturbs your center.',
+    motto: 'I am the master of my inner world.',
+    primaryTraits: ['self-control', 'emotional-mastery', 'resilience'],
+    icon: 'brain',
+  },
+  {
+    id: 'sovereign',
+    name: 'The Sovereign Creator',
+    description: 'You do not follow paths—you forge them. Your vision shapes reality, and your will brings it into existence.',
+    motto: 'I create what does not yet exist.',
+    primaryTraits: ['creativity', 'leadership', 'vision'],
+    icon: 'crown',
+  },
+  {
+    id: 'ascendant',
+    name: 'The Ascendant',
+    description: 'You are in constant transformation. Each day you shed the old self and emerge stronger, wiser, more powerful.',
+    motto: 'I am becoming what I am meant to be.',
+    primaryTraits: ['adaptability', 'growth', 'transformation'],
+    icon: 'trending-up',
+  },
+];
+
+// Traits
+export const traits: Trait[] = [
+  {
+    id: 'discipline',
+    name: 'Discipline',
+    level: 7,
+    maxLevel: 10,
+    description: 'The ability to act according to intention, regardless of mood or circumstance.',
+    icon: 'shield',
+  },
+  {
+    id: 'intellect',
+    name: 'Intellect',
+    level: 6,
+    maxLevel: 10,
+    description: 'Mental sharpness, analytical capacity, and depth of understanding.',
+    icon: 'lightbulb',
+  },
+  {
+    id: 'strength',
+    name: 'Strength',
+    level: 5,
+    maxLevel: 10,
+    description: 'Physical power, endurance, and bodily mastery.',
+    icon: 'dumbbell',
+  },
+  {
+    id: 'focus',
+    name: 'Focus',
+    level: 6,
+    maxLevel: 10,
+    description: 'The capacity to direct attention without fragmentation or distraction.',
+    icon: 'target',
+  },
+  {
+    id: 'confidence',
+    name: 'Confidence',
+    level: 5,
+    maxLevel: 10,
+    description: 'Self-assurance born from demonstrated competence.',
+    icon: 'flame',
+  },
+  {
+    id: 'leadership',
+    name: 'Leadership',
+    level: 4,
+    maxLevel: 10,
+    description: 'The ability to inspire, direct, and elevate others.',
+    icon: 'users',
+  },
+  {
+    id: 'self-control',
+    name: 'Self-Control',
+    level: 6,
+    maxLevel: 10,
+    description: 'Mastery over impulses, desires, and reactive patterns.',
+    icon: 'lock',
+  },
+];
+
+// Ascension Paths
+export const ascensionPaths: AscensionPath[] = [
+  {
+    id: 'coding-mastery',
+    title: 'Coding Mastery',
+    category: 'intellect',
+    description: 'Become a craftsman of code. Build systems that matter.',
+    longTermObjective: 'Achieve senior-level proficiency in full-stack development with deep system design knowledge.',
+    whyItMatters: 'In a world shaped by software, the ability to build digital systems is the ability to shape reality.',
+    progress: 42,
+    currentPhase: 'Foundation Building',
+    milestones: [
+      { id: 'cm1', title: 'Complete JavaScript Deep Dive', description: 'Master JS fundamentals and advanced patterns', completed: true, completedAt: new Date('2024-01-15'), order: 1 },
+      { id: 'cm2', title: 'Build First Full-Stack App', description: 'Create a complete application with frontend and backend', completed: true, completedAt: new Date('2024-02-20'), order: 2 },
+      { id: 'cm3', title: 'Master React Patterns', description: 'Advanced hooks, performance, and architecture', completed: false, completedAt: null, order: 3 },
+      { id: 'cm4', title: 'System Design Fundamentals', description: 'Scalability, databases, and distributed systems', completed: false, completedAt: null, order: 4 },
+      { id: 'cm5', title: 'Open Source Contribution', description: 'Contribute meaningfully to a major project', completed: false, completedAt: null, order: 5 },
+    ],
+    difficultyTier: 'adept',
+    estimatedCompletion: '6 months',
+    consistencyScore: 78,
+    isActive: true,
+    isLocked: false,
+    associatedDisciplineIds: ['deep-work', 'coding-practice'],
+  },
+  {
+    id: 'physical-dominance',
+    title: 'Physical Dominance',
+    category: 'physical',
+    description: 'Forge the body into an instrument of power and resilience.',
+    longTermObjective: 'Achieve elite physical conditioning: strength, endurance, and functional capability.',
+    whyItMatters: 'The body is the vessel of will. A weak body cannot carry a strong mind.',
+    progress: 35,
+    currentPhase: 'Base Building',
+    milestones: [
+      { id: 'pd1', title: 'Establish Training Routine', description: 'Consistent 4x/week training schedule', completed: true, completedAt: new Date('2024-01-10'), order: 1 },
+      { id: 'pd2', title: 'Bodyweight Mastery', description: '20 pull-ups, 50 push-ups, 100 squats', completed: false, completedAt: null, order: 2 },
+      { id: 'pd3', title: 'Deadlift 2x Bodyweight', description: 'Achieve 2x bodyweight deadlift', completed: false, completedAt: null, order: 3 },
+      { id: 'pd4', title: 'Run 10K Sub-50', description: 'Complete 10K in under 50 minutes', completed: false, completedAt: null, order: 4 },
+    ],
+    difficultyTier: 'adept',
+    estimatedCompletion: '8 months',
+    consistencyScore: 65,
+    isActive: true,
+    isLocked: false,
+    associatedDisciplineIds: ['morning-workout', 'evening-stretch'],
+  },
+  {
+    id: 'financial-control',
+    title: 'Financial Control',
+    category: 'financial',
+    description: 'Master money. Build wealth. Achieve freedom.',
+    longTermObjective: 'Build a six-figure investment portfolio and multiple income streams.',
+    whyItMatters: 'Financial independence is the foundation of true autonomy.',
+    progress: 28,
+    currentPhase: 'Debt Elimination',
+    milestones: [
+      { id: 'fc1', title: 'Emergency Fund', description: 'Save 3 months of expenses', completed: true, completedAt: new Date('2024-02-01'), order: 1 },
+      { id: 'fc2', title: 'Debt Free', description: 'Eliminate all consumer debt', completed: false, completedAt: null, order: 2 },
+      { id: 'fc3', title: 'Investment Account', description: 'Open and fund brokerage account', completed: false, completedAt: null, order: 3 },
+      { id: 'fc4', title: 'First $10K Invested', description: 'Build initial investment portfolio', completed: false, completedAt: null, order: 4 },
+    ],
+    difficultyTier: 'initiate',
+    estimatedCompletion: '12 months',
+    consistencyScore: 82,
+    isActive: true,
+    isLocked: false,
+    associatedDisciplineIds: ['expense-tracking'],
+  },
+  {
+    id: 'deep-work',
+    title: 'Deep Work Mastery',
+    category: 'intellect',
+    description: 'Cultivate the ability to focus deeply on cognitively demanding tasks.',
+    longTermObjective: 'Achieve 4+ hours of deep work daily with minimal context switching.',
+    whyItMatters: 'In an age of distraction, the ability to focus deeply is a superpower.',
+    progress: 55,
+    currentPhase: 'Habit Formation',
+    milestones: [
+      { id: 'dw1', title: 'Morning Deep Block', description: 'Establish 90-min morning deep work session', completed: true, completedAt: new Date('2024-01-05'), order: 1 },
+      { id: 'dw2', title: 'Digital Minimalism', description: 'Eliminate non-essential digital distractions', completed: true, completedAt: new Date('2024-02-10'), order: 2 },
+      { id: 'dw3', title: '4-Hour Deep Work', description: 'Achieve 4 hours of deep work daily', completed: false, completedAt: null, order: 3 },
+      { id: 'dw4', title: 'Flow State Mastery', description: 'Enter flow state within 10 minutes', completed: false, completedAt: null, order: 4 },
+    ],
+    difficultyTier: 'master',
+    estimatedCompletion: '4 months',
+    consistencyScore: 88,
+    isActive: true,
+    isLocked: false,
+    associatedDisciplineIds: ['deep-work', 'no-morning-phone'],
+  },
+  {
+    id: 'intellectual-expansion',
+    title: 'Intellectual Expansion',
+    category: 'intellect',
+    description: 'Read widely. Think deeply. Expand your mental models.',
+    longTermObjective: 'Read 50 books per year across diverse disciplines.',
+    whyItMatters: 'Reading is teleportation. It allows you to download decades of wisdom in hours.',
+    progress: 18,
+    currentPhase: 'Habit Building',
+    milestones: [
+      { id: 'ie1', title: 'Daily Reading Habit', description: 'Read 30 minutes every day', completed: true, completedAt: new Date('2024-01-20'), order: 1 },
+      { id: 'ie2', title: 'First 10 Books', description: 'Complete 10 books this year', completed: false, completedAt: null, order: 2 },
+      { id: 'ie3', title: 'Diverse Genres', description: 'Read from 5 different disciplines', completed: false, completedAt: null, order: 3 },
+    ],
+    difficultyTier: 'initiate',
+    estimatedCompletion: 'Ongoing',
+    consistencyScore: 72,
+    isActive: true,
+    isLocked: false,
+    associatedDisciplineIds: ['daily-reading'],
+  },
+];
+
+// Disciplines
+export const disciplines: Discipline[] = [
+  {
+    id: 'wake-early',
+    title: 'Wake at 5:30 AM',
+    description: 'Rise before the world. Claim the quiet hours.',
+    purpose: 'The morning hours are sacred. They are yours alone, before the demands of the world intrude.',
+    category: 'morning',
+    difficulty: 'hard',
+    frequency: 'daily',
+    reminderTime: '05:25',
+    currentStreak: 12,
+    longestStreak: 23,
+    completionRate: 87,
+    logs: generateLogs(30, 0.87),
+    associatedTraitId: 'discipline',
+    associatedPathId: null,
+    isActive: true,
+    createdAt: new Date('2024-01-01'),
+  },
+  {
+    id: 'deep-work',
+    title: 'Deep Work Block',
+    description: '90 minutes of uninterrupted, focused work on your most important task.',
+    purpose: 'Deep work is how you create value. It is the differentiator between mediocrity and mastery.',
+    category: 'deepwork',
+    difficulty: 'hard',
+    frequency: 'daily',
+    reminderTime: '06:00',
+    currentStreak: 8,
+    longestStreak: 15,
+    completionRate: 72,
+    logs: generateLogs(30, 0.72),
+    associatedTraitId: 'focus',
+    associatedPathId: 'deep-work',
+    isActive: true,
+    createdAt: new Date('2024-01-05'),
+  },
+  {
+    id: 'daily-reading',
+    title: 'Read 20 Pages',
+    description: 'Daily reading to expand knowledge and perspective.',
+    purpose: 'Books are concentrated wisdom. Each page is a step toward intellectual mastery.',
+    category: 'mind',
+    difficulty: 'easy',
+    frequency: 'daily',
+    reminderTime: '21:00',
+    currentStreak: 18,
+    longestStreak: 31,
+    completionRate: 91,
+    logs: generateLogs(30, 0.91),
+    associatedTraitId: 'intellect',
+    associatedPathId: 'intellectual-expansion',
+    isActive: true,
+    createdAt: new Date('2024-01-10'),
+  },
+  {
+    id: 'morning-workout',
+    title: 'Train Body',
+    description: 'Physical training to forge strength and resilience.',
+    purpose: 'The body is the vessel of will. Train it, or it will betray you.',
+    category: 'body',
+    difficulty: 'hard',
+    frequency: 'weekly',
+    customDays: [1, 3, 5, 6],
+    reminderTime: '07:00',
+    currentStreak: 4,
+    longestStreak: 8,
+    completionRate: 78,
+    logs: generateLogs(30, 0.78),
+    associatedTraitId: 'strength',
+    associatedPathId: 'physical-dominance',
+    isActive: true,
+    createdAt: new Date('2024-01-03'),
+  },
+  {
+    id: 'evening-journal',
+    title: 'Evening Reflection',
+    description: 'Review the day. Extract lessons. Set tomorrow\'s intention.',
+    purpose: 'Reflection transforms experience into wisdom. Without it, you repeat the same day forever.',
+    category: 'evening',
+    difficulty: 'medium',
+    frequency: 'daily',
+    reminderTime: '21:30',
+    currentStreak: 6,
+    longestStreak: 14,
+    completionRate: 68,
+    logs: generateLogs(30, 0.68),
+    associatedTraitId: 'self-control',
+    associatedPathId: null,
+    isActive: true,
+    createdAt: new Date('2024-01-08'),
+  },
+  {
+    id: 'no-morning-phone',
+    title: 'No Phone Before Noon',
+    description: 'Protect your morning from digital distraction.',
+    purpose: 'Your attention is your most valuable resource. Do not give it away for free.',
+    category: 'morning',
+    difficulty: 'medium',
+    frequency: 'daily',
+    reminderTime: null,
+    currentStreak: 5,
+    longestStreak: 12,
+    completionRate: 58,
+    logs: generateLogs(30, 0.58),
+    associatedTraitId: 'self-control',
+    associatedPathId: 'deep-work',
+    isActive: true,
+    createdAt: new Date('2024-02-01'),
+  },
+];
+
+// Today's Battles
+export const todaysBattles: Battle[] = [
+  {
+    id: 'b1',
+    title: 'Deep Work Block (90 min)',
+    description: 'Focus session on coding mastery path',
+    category: 'discipline',
+    difficulty: 'hard',
+    timeBlock: '06:00 - 07:30',
+    duration: 90,
+    completed: true,
+    completedAt: new Date('2024-03-31T07:30:00'),
+    associatedPathId: 'coding-mastery',
+    associatedDisciplineId: 'deep-work',
+    date: '2024-03-31',
+  },
+  {
+    id: 'b2',
+    title: 'Strength Training',
+    description: 'Upper body focus: push/pull routine',
+    category: 'discipline',
+    difficulty: 'hard',
+    timeBlock: '07:45 - 08:45',
+    duration: 60,
+    completed: true,
+    completedAt: new Date('2024-03-31T08:45:00'),
+    associatedPathId: 'physical-dominance',
+    associatedDisciplineId: 'morning-workout',
+    date: '2024-03-31',
+  },
+  {
+    id: 'b3',
+    title: 'Read 20 Pages',
+    description: 'Continue "Deep Work" by Cal Newport',
+    category: 'discipline',
+    difficulty: 'easy',
+    timeBlock: '12:30 - 13:00',
+    duration: 30,
+    completed: false,
+    completedAt: null,
+    associatedPathId: 'intellectual-expansion',
+    associatedDisciplineId: 'daily-reading',
+    date: '2024-03-31',
+  },
+  {
+    id: 'b4',
+    title: 'Evening Reflection',
+    description: 'Journal and review the day',
+    category: 'reflection',
+    difficulty: 'medium',
+    timeBlock: '21:30 - 22:00',
+    duration: 30,
+    completed: false,
+    completedAt: null,
+    associatedPathId: null,
+    associatedDisciplineId: 'evening-journal',
+    date: '2024-03-31',
+  },
+];
+
+// Reflection Prompts
+export const reflectionPrompts: ReflectionPrompt[] = [
+  { id: 'p1', category: 'weakness', question: 'Where were you weak today?' },
+  { id: 'p2', category: 'self-overcoming', question: 'What resistance did you overcome?' },
+  { id: 'p3', category: 'discipline', question: 'Where did you choose comfort?' },
+  { id: 'p4', category: 'clarity', question: 'What must change tomorrow?' },
+  { id: 'p5', category: 'purpose', question: 'Did you live a day worth repeating?' },
+  { id: 'p6', category: 'power', question: 'What action increased your power?' },
+  { id: 'p7', category: 'failure-analysis', question: 'What defeated you today, and why?' },
+  { id: 'p8', category: 'victory-log', question: 'What did you conquer today?' },
+];
+
+// Reflection Entries
+export const reflectionEntries: ReflectionEntry[] = [
+  {
+    id: 'r1',
+    title: 'On Morning Discipline',
+    content: 'Waking at 5:30 has become easier. The first 10 minutes are still a battle, but I\'ve learned to not negotiate with the voice that wants comfort. I simply move. The cold air, the silence, the feeling of being awake while the world sleeps—it\'s become addictive.',
+    date: new Date('2024-03-30'),
+    promptCategory: 'discipline',
+    promptQuestion: 'Where did you choose discipline over comfort?',
+    tags: ['morning', 'discipline', 'routine'],
+    linkedTraitIds: ['discipline'],
+    linkedPathIds: [],
+    emotionalClarity: 8,
+    disciplineRating: 9,
+  },
+  {
+    id: 'r2',
+    title: 'The Cost of Distraction',
+    content: 'I checked my phone before noon today. Justified it as "important" but it was just fear of missing out. The cost: my morning deep work session was fragmented. I achieved maybe 60% of what I could have. The lesson is clear: the phone is a tool, not a companion.',
+    date: new Date('2024-03-29'),
+    promptCategory: 'weakness',
+    promptQuestion: 'Where were you weak today?',
+    tags: ['distraction', 'phone', 'weakness'],
+    linkedTraitIds: ['self-control'],
+    linkedPathIds: ['deep-work'],
+    emotionalClarity: 7,
+    disciplineRating: 5,
+  },
+  {
+    id: 'r3',
+    title: 'A Small Victory',
+    content: 'Completed my first complex React component without following a tutorial. Built it from scratch, debugged it myself, understood every line. This is what progress feels like—not dramatic, but real. The compound effect of daily practice.',
+    date: new Date('2024-03-28'),
+    promptCategory: 'victory-log',
+    promptQuestion: 'What did you conquer today?',
+    tags: ['coding', 'victory', 'progress'],
+    linkedTraitIds: ['intellect', 'focus'],
+    linkedPathIds: ['coding-mastery'],
+    emotionalClarity: 9,
+    disciplineRating: 8,
+  },
+  {
+    id: 'r4',
+    title: 'On Physical Limits',
+    content: 'Pushed too hard in today\'s workout. Ignored the warning signs, ego took over. Now I\'m paying the price with shoulder pain. The lesson: discipline includes knowing when to stop. More is not always better. Smart training beats hard training.',
+    date: new Date('2024-03-27'),
+    promptCategory: 'failure-analysis',
+    promptQuestion: 'What defeated you today, and why?',
+    tags: ['training', 'ego', 'injury', 'lesson'],
+    linkedTraitIds: ['self-control'],
+    linkedPathIds: ['physical-dominance'],
+    emotionalClarity: 6,
+    disciplineRating: 4,
+  },
+  {
+    id: 'r5',
+    title: 'The Why',
+    content: 'Asked myself today: why am I doing this? The answer came clear: I am building a self I can respect. Not for others, not for status, but for the internal alignment that comes from knowing I am becoming what I could be. This is enough.',
+    date: new Date('2024-03-26'),
+    promptCategory: 'purpose',
+    promptQuestion: 'Did you live a day worth repeating?',
+    tags: ['purpose', 'meaning', 'identity'],
+    linkedTraitIds: ['discipline'],
+    linkedPathIds: [],
+    emotionalClarity: 10,
+    disciplineRating: 8,
+  },
+];
+
+// Challenges
+export const challenges: Challenge[] = [
+  {
+    id: 'c1',
+    title: '7-Day Discipline Reset',
+    description: 'Seven days of perfect discipline. No compromises. No excuses.',
+    philosophy: 'Discipline is a muscle. Use it or lose it. This challenge is a reset—a return to fundamental standards.',
+    rules: [
+      'Wake at your set time, every day',
+      'Complete all disciplines without exception',
+      'No mindless scrolling',
+      'Daily reflection mandatory',
+      'One missed day = restart',
+    ],
+    duration: 7,
+    progress: 3,
+    startDate: new Date('2024-03-28'),
+    endDate: new Date('2024-04-04'),
+    isActive: true,
+    isCompleted: false,
+    relatedDisciplineIds: ['wake-early', 'deep-work', 'evening-journal'],
+    reward: 'Discipline Streak Badge + Power Score boost',
+  },
+  {
+    id: 'c2',
+    title: '30 Days of Deep Work',
+    description: 'Transform your productivity through 30 days of deep work practice.',
+    philosophy: 'Deep work is the superpower of the 21st century. Master it, and you master your output.',
+    rules: [
+      'Minimum 90 minutes deep work daily',
+      'No phone during deep work blocks',
+      'Track focus quality 1-10',
+      'Weekly review of progress',
+    ],
+    duration: 30,
+    progress: 12,
+    startDate: new Date('2024-03-20'),
+    endDate: new Date('2024-04-19'),
+    isActive: true,
+    isCompleted: false,
+    relatedDisciplineIds: ['deep-work', 'no-morning-phone'],
+    reward: 'Deep Work Master Badge',
+  },
+  {
+    id: 'c3',
+    title: 'Reclaim the Morning',
+    description: '30 days of protected morning hours. No distractions. Only creation.',
+    philosophy: 'The morning is your birthright. Reclaim it from the algorithms and notifications.',
+    rules: [
+      'Wake at 5:30 AM daily',
+      'No phone until noon',
+      'Morning hours for creation only',
+      'Log daily wins',
+    ],
+    duration: 30,
+    progress: 0,
+    startDate: null,
+    endDate: null,
+    isActive: false,
+    isCompleted: false,
+    relatedDisciplineIds: ['wake-early', 'no-morning-phone'],
+    reward: 'Morning Sovereign Badge',
+  },
+];
+
+// Daily Review
+export const dailyReview: DailyReview = {
+  date: '2024-03-30',
+  battlesCompleted: 3,
+  totalBattles: 4,
+  disciplinesCompleted: 4,
+  totalDisciplines: 6,
+  focusScore: 8,
+  clarityScore: 7,
+  dayWorthRepeating: true,
+  resistances: ['Phone check before noon', 'Skipped evening stretch'],
+  overcame: ['Morning resistance', 'Afternoon fatigue'],
+  improvements: ['Earlier bedtime', 'Meal prep on Sunday'],
+  verdict: 'disciplined',
+};
+
+// Analytics
+export const analyticsSummary: AnalyticsSummary = {
+  powerScore: 78,
+  powerScoreChange: 4,
+  disciplineConsistency: 76,
+  completedBattles: 89,
+  totalBattles: 120,
+  reflectionFrequency: 68,
+  bestDay: 'Tuesday',
+  weakestPattern: 'Evening disciplines show 40% lower completion',
+  dominantStrength: 'Discipline',
+  weeklyData: generateWeeklyData(),
+  monthlyData: generateMonthlyData(),
+  traitGrowth: [
+    { traitId: 'discipline', traitName: 'Discipline', startLevel: 5, currentLevel: 7, growth: 2 },
+    { traitId: 'focus', traitName: 'Focus', startLevel: 4, currentLevel: 6, growth: 2 },
+    { traitId: 'intellect', traitName: 'Intellect', startLevel: 5, currentLevel: 6, growth: 1 },
+    { traitId: 'strength', traitName: 'Strength', startLevel: 3, currentLevel: 5, growth: 2 },
+  ],
+};
+
+// User
+export const currentUser: User = {
+  id: 'u1',
+  name: 'Alex',
+  email: 'alex@ascend.app',
+  avatarUrl: null,
+  createdAt: new Date('2024-01-01'),
+  lastActive: new Date(),
+  dayStreak: 12,
+  identity: {
+    archetypeId: 'builder',
+    customMotto: 'I build what others cannot imagine.',
+    traits: traits.slice(0, 4),
+    ascensionLevel: 3,
+    totalPowerScore: 78,
+    focusPathId: 'coding-mastery',
+    manifesto: 'I am committed to the relentless pursuit of excellence. Each day is an opportunity to become stronger, wiser, and more capable. I do not seek comfort. I seek growth. I do not fear resistance. I embrace it. I am becoming what I am meant to be.',
+    values: ['Discipline', 'Mastery', 'Integrity', 'Growth', 'Autonomy'],
+    currentTrial: '30 Days of Deep Work',
+  },
+  preferences: {
+    theme: 'dark',
+    notifications: true,
+    reminderTime: '21:00',
+    terminologyStyle: 'nietzschean',
+  },
+};
+
+// Helper functions
+function generateLogs(days: number, completionRate: number): DisciplineLog[] {
+  const logs: DisciplineLog[] = [];
+  const today = new Date();
+  
+  for (let i = days - 1; i >= 0; i--) {
+    const date = new Date(today);
+    date.setDate(date.getDate() - i);
+    
+    logs.push({
+      date: date.toISOString().split('T')[0],
+      completed: Math.random() < completionRate,
+      notes: Math.random() > 0.8 ? 'Felt strong today' : undefined,
+    });
+  }
+  
+  return logs;
+}
+
+function generateWeeklyData(): DayData[] {
+  const data: DayData[] = [];
+  const today = new Date();
+  
+  for (let i = 29; i >= 0; i--) {
+    const date = new Date(today);
+    date.setDate(date.getDate() - i);
+    
+    data.push({
+      date: date.toISOString().split('T')[0],
+      powerScore: 65 + Math.floor(Math.random() * 20),
+      disciplinesCompleted: Math.floor(Math.random() * 4) + 2,
+      totalDisciplines: 6,
+      battlesCompleted: Math.floor(Math.random() * 3) + 1,
+      totalBattles: 4,
+      reflected: Math.random() > 0.3,
+    });
+  }
+  
+  return data;
+}
+
+function generateMonthlyData(): WeekData[] {
+  return [
+    { week: 'Week 1', averagePowerScore: 68, consistency: 72 },
+    { week: 'Week 2', averagePowerScore: 71, consistency: 75 },
+    { week: 'Week 3', averagePowerScore: 74, consistency: 78 },
+    { week: 'Week 4', averagePowerScore: 76, consistency: 80 },
+  ];
+}
+
+// Quotes
+export const quotes = [
+  { text: 'He who has a why can bear almost any how.', author: 'Nietzsche' },
+  { text: 'Become what you are.', author: 'Nietzsche' },
+  { text: 'That which does not kill us makes us stronger.', author: 'Nietzsche' },
+  { text: 'Amor fati—love of fate.', author: 'Nietzsche' },
+  { text: 'The individual has always had to struggle to keep from being overwhelmed by the tribe.', author: 'Nietzsche' },
+  { text: 'No price is too high to pay for the privilege of owning yourself.', author: 'Nietzsche' },
+  { text: 'You must be ready to burn yourself in your own flame.', author: 'Nietzsche' },
+  { text: 'Man is something that shall be overcome.', author: 'Nietzsche' },
+];
