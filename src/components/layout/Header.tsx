@@ -1,7 +1,8 @@
 import { useAscendStore } from '@/store';
 import { useIsMobile } from '@/hooks/use-mobile';
-import { Bell, Search, Zap } from 'lucide-react';
+import { Bell, Search, Settings, Zap } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { NavLink } from 'react-router-dom';
 
 interface HeaderProps {
   title: string;
@@ -42,6 +43,18 @@ export function Header({ title, subtitle }: HeaderProps) {
           <button className="hidden sm:flex p-2 rounded-lg text-[#A7A7AD] hover:text-[#F4F4F5] hover:bg-white/[0.04] transition-colors">
             <Search className="w-5 h-5" />
           </button>
+
+          {/* Settings - mobile only */}
+          {isMobile && (
+            <NavLink
+              to="/settings"
+              className={({ isActive }) =>
+                cn('p-2 rounded-lg transition-colors', isActive ? 'text-[#B8B4F5]' : 'text-[#A7A7AD] hover:text-[#F4F4F5] hover:bg-white/[0.04]')
+              }
+            >
+              <Settings className="w-5 h-5" />
+            </NavLink>
+          )}
           
           {/* Notifications */}
           <button className="p-2 rounded-lg text-[#A7A7AD] hover:text-[#F4F4F5] hover:bg-white/[0.04] transition-colors relative">
